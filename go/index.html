@@ -104,6 +104,9 @@
     }
 
     count("go/" + device + "/" + src.ct);
+    // Android: Chrome keeps a script redirect on the Play web page instead of opening the
+    // Play Store app, so here the person taps the button (a real tap opens the app).
+    if (isAndroid) return;
     setTimeout(function () { location.replace(target); }, 250);
   })();
   </script>
