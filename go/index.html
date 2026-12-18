@@ -92,21 +92,21 @@
     apple.addEventListener("click", function () { count("go-tap/app-store/" + src.ct); });
     google.addEventListener("click", function () { count("go-tap/google-play/" + src.ct); });
 
-    var target = isApple ? appleUrl : isAndroid ? googleUrl : "../";
+    // iPhone goes to the App Store (its page shows screenshots and ratings). Everyone else
+    // goes to the website, which keeps the source on its store buttons.
+    var site = src === FALLBACK ? "../" : "../?s=" + key;
+    var target = isApple ? appleUrl : site;
     var device = isApple ? "app-store" : isAndroid ? "google-play" : "computer";
 
     if (!live) {
       var note = document.getElementById("draft");
       note.hidden = false;
       note.textContent = "DRAFT: counting and redirect are off here. Device: " + device +
-        ". On the website this page would open: " + (target === "../" ? "the main website" : target);
+        ". On the website this page would open: " + target;
       return;
     }
 
     count("go/" + device + "/" + src.ct);
-    // Android: Chrome keeps a script redirect on the Play web page instead of opening the
-    // Play Store app, so here the person taps the button (a real tap opens the app).
-    if (isAndroid) return;
     setTimeout(function () { location.replace(target); }, 250);
   })();
   </script>

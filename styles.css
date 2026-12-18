@@ -24,7 +24,7 @@ body:before{background:radial-gradient(circle at 82% 8%,rgba(111,216,116,.055),t
 .hero-visual img,.phone-stack img,.progress-visual img{mix-blend-mode:normal}
 .feature-number{color:var(--green)}
 .locale-only{display:none}
-body[data-lang="en"] .locale-en,body[data-lang="ru"] .locale-ru,body[data-lang="th"] .locale-th{display:block}
+body[data-lang="en"] .locale-en,body[data-lang="ru"] .locale-ru,body[data-lang="th"] .locale-th,body[data-lang="es"] .locale-es,body[data-lang="pt"] .locale-pt{display:block}
 .hero h1,.section-heading h2,.section-heading>p:last-child{white-space:pre-line}
 .orbit{display:none}
 .hero-visual:before{content:"";position:absolute;inset:8% 2%;border-radius:48%;background:radial-gradient(circle at center,rgba(255,255,255,.16) 0%,rgba(255,255,255,.075) 36%,rgba(111,216,116,.035) 55%,transparent 72%);filter:blur(10px)}
@@ -51,13 +51,13 @@ body[data-lang="en"] .locale-en,body[data-lang="ru"] .locale-ru,body[data-lang="
 .store-button{justify-content:flex-start;text-align:left}
 .store-button .store-icon,.store-button .play-icon{width:30px;flex:0 0 30px;text-align:center}
 .store-button span:last-child{display:block;text-align:left}
-body[data-lang="en"] .hero,body[data-lang="ru"] .hero{padding-top:32px}
-@media(max-width:600px){body[data-lang="en"] .hero,body[data-lang="ru"] .hero{padding-top:30px}}
+body[data-lang="en"] .hero,body[data-lang="es"] .hero,body[data-lang="pt"] .hero,body[data-lang="ru"] .hero{padding-top:32px}
+@media(max-width:600px){body[data-lang="en"] .hero,body[data-lang="es"] .hero,body[data-lang="pt"] .hero,body[data-lang="ru"] .hero{padding-top:30px}}
 
 /* Keep the hero eyebrow on one shared baseline in every locale. */
-body[data-lang="en"] .hero,body[data-lang="ru"] .hero,body[data-lang="th"] .hero{padding-top:16px;align-items:start}
+body[data-lang="en"] .hero,body[data-lang="es"] .hero,body[data-lang="pt"] .hero,body[data-lang="ru"] .hero,body[data-lang="th"] .hero{padding-top:16px;align-items:start}
 .hero-copy{padding-top:42px}
-@media(max-width:900px){body[data-lang="en"] .hero,body[data-lang="ru"] .hero,body[data-lang="th"] .hero{padding-top:22px}.hero-copy{padding-top:28px}}
+@media(max-width:900px){body[data-lang="en"] .hero,body[data-lang="es"] .hero,body[data-lang="pt"] .hero,body[data-lang="ru"] .hero,body[data-lang="th"] .hero{padding-top:22px}.hero-copy{padding-top:28px}}
 
 .footer-copy{display:flex;flex-direction:column;gap:3px}
 .footer-links{display:flex;justify-content:flex-end;gap:8px 18px;flex-wrap:wrap;max-width:620px}
@@ -223,3 +223,6 @@ body[data-lang="en"] .hero,body[data-lang="ru"] .hero,body[data-lang="th"] .hero
   .tutorial-visual{padding:14px 0 34px}
   .tutorial-player{transform:translateY(26px) rotate(5deg)}
 }
+
+/* Five languages: keep a gap between the two-line name and the switch on narrow phones. */
+@media(max-width:420px){.nav{gap:10px}.brand{line-height:1.2}.language{gap:2px;padding:3px}.language button{padding:6px 6px}}
